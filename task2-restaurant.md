@@ -10,7 +10,6 @@
 
 Создайте базовый класс `MenuItem` и дочерние `FoodItem` и `DrinkItem`. Переопределите метод `prepare()`.
 
-**Ссылка:** [https://app.diagrams.net/](https://app.diagrams.net/)
 
 ---
 
@@ -34,3 +33,27 @@
 Готовится Стейк... Время ожидания: 20 мин.
 Наливается Кола... Готово к выдаче!
 ```
+
+## UML-диаграмма классов 
+
+```mermaid
+classDiagram
+    class MenuItem {
+        -_name: str
+        -_price: float
+        +prepare()
+    }
+
+    class FoodItem {
+        -_cook_time: int
+        +prepare()
+    }
+
+    class DrinkItem {
+        +prepare()
+    }
+
+    MenuItem <|-- FoodItem : наследование
+    MenuItem <|-- DrinkItem : наследование
+```
+
