@@ -10,7 +10,6 @@
 
 Создайте базовый класс `Character` с атрибутами `_name`, `_health` и методом `attack()`. Создайте `Warrior` и `Mage`, переопределив `attack()`.
 
-**Ссылка:** [https://app.diagrams.net/](https://app.diagrams.net/)
 
 ---
 
