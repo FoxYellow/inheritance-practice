@@ -10,7 +10,6 @@
 
 Создайте базовый класс `Publication` с атрибутами `_title`, `_year` и методом `read()`. Создайте дочерние классы `Book` и `Magazine`, переопределив `read()`.
 
-**Ссылка:** [https://app.diagrams.net/](https://app.diagrams.net/)
 
 ---
 
@@ -33,4 +32,26 @@
 ```text
 Читаем книгу 'Война и мир' автора Л. Толстой
 Листаем журнал 'Tech Today' выпуск #45
+```
+
+```mermaid
+classDiagram
+    class Publication {
+        -_title: str
+        -_year: int
+        +read()
+    }
+
+    class Book {
+        -_author: str
+        +read()
+    }
+
+    class Magazine {
+        -_issue_number: int
+        +read()
+    }
+
+    Publication <|-- Book : наследование
+    Publication <|-- Magazine : наследование
 ```
