@@ -39,25 +39,26 @@
 
 ## UML-диаграмма классов
 
-```text
-                +-----------------------+
-                |        Course         |
-                +-----------------------+
-                | # _title: str         |
-                | # _progress: int      |
-                +-----------------------+
-                | + update_progress()   |
-                | + show_progress()     |
-                +-----------------------+
-                            ^
-                            | (наследование)
-              -------------------------------
-              |                             |
-   +-----------------------+     +-----------------------+
-   |      VideoCourse      |     |      TextCourse       |
-   +-----------------------+     +-----------------------+
-   | # _total_minutes: int |     | # _total_pages: int   |
-   +-----------------------+     +-----------------------+
-   | + update_progress()   |     | + update_progress()   |
-   +-----------------------+     +-----------------------+
+
+```mermaid
+classDiagram
+    class Course {
+        -_title: str
+        -_progress: int
+        +update_progress(value)
+        +show_progress()
+    }
+
+    class VideoCourse {
+        -_total_minutes: int
+        +update_progress(minutes)
+    }
+
+    class TextCourse {
+        -_total_pages: int
+        +update_progress(pages)
+    }
+
+    Course <|-- VideoCourse : наследование
+    Course <|-- TextCourse : наследование
 ```
